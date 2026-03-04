@@ -40,7 +40,7 @@ const Header = () => {
     >
       <div className="container mx-auto flex items-center justify-between h-20 px-6 lg:px-8">
         <Link to="/" className="font-serif text-2xl font-semibold tracking-tight text-foreground">
-          Vitalis
+          Jiva Longivity
         </Link>
 
         {/* Desktop Nav */}
