@@ -9,7 +9,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="font-serif text-2xl font-semibold tracking-tight">
-              Vitalis
+              Jiva Longvity
             </Link>
             <p className="mt-4 text-sm leading-relaxed opacity-70">
               Personalized longevity care designed around your biology. A science-led approach to long-term vitality.
