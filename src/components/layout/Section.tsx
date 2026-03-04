@@ -16,7 +16,7 @@ const Section = ({ children, className = "", id }: SectionProps) => (
     transition={{ duration: 0.8, ease: "easeOut" }}
     className={`py-20 lg:py-28 ${className}`}
   >
-    <div className="container mx-auto px-6 lg:px-8">{children}</div>
+    <div className="container">{children}</div>
   </motion.section>
 );
 
