@@ -39,7 +39,13 @@ const Header = () => {
       )}
     >
       <div className="container mx-auto flex items-center justify-between h-20 px-6 lg:px-8">
-        <Link to="/" className="font-serif text-2xl font-semibold tracking-tight text-foreground">
+        <Link
+          to="/"
+          className={cn(
+            "font-serif text-2xl font-semibold tracking-tight transition-colors",
+            scrolled ? "text-gray-700" : "text-white drop-shadow"
+          )}
+        >
           Jiva Longivity
         </Link>
 
@@ -51,7 +57,8 @@ const Header = () => {
               to={link.href}
               className={cn(
                 "text-sm font-medium tracking-wide transition-colors hover:text-primary",
-                location.pathname === link.href ? "text-primary" : "text-muted-foreground"
+                scrolled ? "text-gray-700" : "text-white drop-shadow",
+                location.pathname === link.href ? "text-primary" : ""
               )}
             >
               {link.label}
@@ -91,7 +98,7 @@ const Header = () => {
                   to={link.href}
                   className={cn(
                     "text-base font-medium py-2 transition-colors",
-                    location.pathname === link.href ? "text-primary" : "text-muted-foreground"
+                    location.pathname === link.href ? "text-primary" : ""
                   )}
                 >
                   {link.label}

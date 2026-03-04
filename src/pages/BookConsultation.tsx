@@ -18,8 +18,21 @@ import { CalendarCheck, Shield, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const timeSlots = [
-  "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-  "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00",
+  "09:00",
+  "09:30",
+  "10:00",
+  "10:30",
+  "11:00",
+  "11:30",
+  "13:00",
+  "13:30",
+  "14:00",
+  "14:30",
+  "15:00",
+  "15:30",
+  "16:00",
+  "16:30",
+  "17:00",
 ];
 
 const BookConsultation = () => {
@@ -44,25 +57,39 @@ const BookConsultation = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!consent) {
-      toast({ title: "Please accept the consent", description: "You must agree to the privacy policy to proceed.", variant: "destructive" });
+      toast({
+        title: "Please accept the consent",
+        description: "You must agree to the privacy policy to proceed.",
+        variant: "destructive",
+      });
       return;
     }
     setIsSubmitting(true);
 
     // TODO: Integration point — connect to Google Calendar API and Gmail
     // 1. Send confirmation email to client (formData.email)
-    // 2. Send notification email to clinic (hello@vitalis.clinic)
+    // 2. Send notification email to clinic (hello@Jiva.clinic)
     // 3. Create Google Calendar event for the consultation
     // Mock submission delay
     await new Promise((r) => setTimeout(r, 1500));
 
     toast({
       title: "Consultation booked!",
-      description: "We'll confirm your appointment within 24 hours. Check your email for details.",
+      description:
+        "We'll confirm your appointment within 24 hours. Check your email for details.",
     });
 
     setIsSubmitting(false);
-    setFormData({ fullName: "", email: "", phone: "", contactMethod: "", date: "", time: "", healthGoal: "", notes: "" });
+    setFormData({
+      fullName: "",
+      email: "",
+      phone: "",
+      contactMethod: "",
+      date: "",
+      time: "",
+      healthGoal: "",
+      notes: "",
+    });
     setConsent(false);
   };
 
@@ -70,13 +97,22 @@ const BookConsultation = () => {
     <Layout>
       <section className="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-warm">
         <div className="container mx-auto px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
-            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">Book a Consultation</p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">
+              Book a Consultation
+            </p>
             <h1 className="text-4xl md:text-5xl font-serif leading-[1.1] text-foreground">
               Your journey begins here
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Fill out the form below and our team will confirm your consultation within 24 hours. All information is kept strictly confidential.
+              Fill out the form below and our team will confirm your
+              consultation within 24 hours. All information is kept strictly
+              confidential.
             </p>
           </motion.div>
         </div>
@@ -89,7 +125,9 @@ const BookConsultation = () => {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Personal Info */}
               <div>
-                <h2 className="text-xl font-serif text-foreground mb-6">Personal Information</h2>
+                <h2 className="text-xl font-serif text-foreground mb-6">
+                  Personal Information
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="fullName">Full Name *</Label>
@@ -127,7 +165,10 @@ const BookConsultation = () => {
                   </div>
                   <div className="space-y-2">
                     <Label>Preferred Contact Method *</Label>
-                    <Select value={formData.contactMethod} onValueChange={(v) => handleChange("contactMethod", v)}>
+                    <Select
+                      value={formData.contactMethod}
+                      onValueChange={(v) => handleChange("contactMethod", v)}
+                    >
                       <SelectTrigger className="rounded-xl h-12 bg-card">
                         <SelectValue placeholder="Select method" />
                       </SelectTrigger>
@@ -144,7 +185,9 @@ const BookConsultation = () => {
 
               {/* Scheduling */}
               <div>
-                <h2 className="text-xl font-serif text-foreground mb-6">Preferred Schedule</h2>
+                <h2 className="text-xl font-serif text-foreground mb-6">
+                  Preferred Schedule
+                </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="date">Preferred Date *</Label>
@@ -159,13 +202,18 @@ const BookConsultation = () => {
                   </div>
                   <div className="space-y-2">
                     <Label>Preferred Time *</Label>
-                    <Select value={formData.time} onValueChange={(v) => handleChange("time", v)}>
+                    <Select
+                      value={formData.time}
+                      onValueChange={(v) => handleChange("time", v)}
+                    >
                       <SelectTrigger className="rounded-xl h-12 bg-card">
                         <SelectValue placeholder="Select time" />
                       </SelectTrigger>
                       <SelectContent>
                         {timeSlots.map((t) => (
-                          <SelectItem key={t} value={t}>{t}</SelectItem>
+                          <SelectItem key={t} value={t}>
+                            {t}
+                          </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -175,23 +223,46 @@ const BookConsultation = () => {
 
               {/* Health Goal */}
               <div>
-                <h2 className="text-xl font-serif text-foreground mb-6">Your Health Goals</h2>
+                <h2 className="text-xl font-serif text-foreground mb-6">
+                  Your Health Goals
+                </h2>
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <Label htmlFor="healthGoal">Main Health Goal or Concern *</Label>
-                    <Select value={formData.healthGoal} onValueChange={(v) => handleChange("healthGoal", v)}>
+                    <Label htmlFor="healthGoal">
+                      Main Health Goal or Concern *
+                    </Label>
+                    <Select
+                      value={formData.healthGoal}
+                      onValueChange={(v) => handleChange("healthGoal", v)}
+                    >
                       <SelectTrigger className="rounded-xl h-12 bg-card">
                         <SelectValue placeholder="Select your primary goal" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="longevity">Longevity & Healthspan Optimization</SelectItem>
-                        <SelectItem value="energy">Energy & Fatigue Concerns</SelectItem>
-                        <SelectItem value="hormones">Hormonal Balance</SelectItem>
-                        <SelectItem value="weight">Weight & Body Composition</SelectItem>
-                        <SelectItem value="performance">Athletic / Cognitive Performance</SelectItem>
-                        <SelectItem value="skin">Skin Health & Regeneration</SelectItem>
-                        <SelectItem value="prevention">Preventive Health Screening</SelectItem>
-                        <SelectItem value="recovery">Recovery & Stress Management</SelectItem>
+                        <SelectItem value="longevity">
+                          Longevity & Healthspan Optimization
+                        </SelectItem>
+                        <SelectItem value="energy">
+                          Energy & Fatigue Concerns
+                        </SelectItem>
+                        <SelectItem value="hormones">
+                          Hormonal Balance
+                        </SelectItem>
+                        <SelectItem value="weight">
+                          Weight & Body Composition
+                        </SelectItem>
+                        <SelectItem value="performance">
+                          Athletic / Cognitive Performance
+                        </SelectItem>
+                        <SelectItem value="skin">
+                          Skin Health & Regeneration
+                        </SelectItem>
+                        <SelectItem value="prevention">
+                          Preventive Health Screening
+                        </SelectItem>
+                        <SelectItem value="recovery">
+                          Recovery & Stress Management
+                        </SelectItem>
                         <SelectItem value="other">Other</SelectItem>
                       </SelectContent>
                     </Select>
@@ -217,8 +288,14 @@ const BookConsultation = () => {
                   onCheckedChange={(c) => setConsent(c === true)}
                   className="mt-1"
                 />
-                <Label htmlFor="consent" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                  I consent to Vitalis Longevity Clinic collecting and processing my personal and health information for the purpose of scheduling and conducting a consultation. I have read and agree to the Privacy Policy.
+                <Label
+                  htmlFor="consent"
+                  className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+                >
+                  I consent to Jiva Longevity Clinic collecting and processing
+                  my personal and health information for the purpose of
+                  scheduling and conducting a consultation. I have read and
+                  agree to the Privacy Policy.
                 </Label>
               </div>
 
@@ -237,23 +314,33 @@ const BookConsultation = () => {
           <div className="space-y-6">
             <div className="bg-card rounded-2xl p-8 border border-border">
               <CalendarCheck size={28} className="text-primary mb-4" />
-              <h3 className="text-lg font-serif text-foreground mb-2">What to Expect</h3>
+              <h3 className="text-lg font-serif text-foreground mb-2">
+                What to Expect
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                After submitting, our team will confirm your appointment within 24 hours. You'll receive a confirmation email with preparation guidelines.
+                After submitting, our team will confirm your appointment within
+                24 hours. You'll receive a confirmation email with preparation
+                guidelines.
               </p>
             </div>
             <div className="bg-card rounded-2xl p-8 border border-border">
               <Clock size={28} className="text-primary mb-4" />
-              <h3 className="text-lg font-serif text-foreground mb-2">Consultation Duration</h3>
+              <h3 className="text-lg font-serif text-foreground mb-2">
+                Consultation Duration
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Initial consultations typically last 30–45 minutes. We never rush — your time with our physician is unhurried and thorough.
+                Initial consultations typically last 30–45 minutes. We never
+                rush — your time with our physician is unhurried and thorough.
               </p>
             </div>
             <div className="bg-card rounded-2xl p-8 border border-border">
               <Shield size={28} className="text-primary mb-4" />
-              <h3 className="text-lg font-serif text-foreground mb-2">Your Privacy</h3>
+              <h3 className="text-lg font-serif text-foreground mb-2">
+                Your Privacy
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                All personal and health information is encrypted, stored securely, and never shared with third parties.
+                All personal and health information is encrypted, stored
+                securely, and never shared with third parties.
               </p>
             </div>
           </div>

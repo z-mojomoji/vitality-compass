@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What happens during the first consultation?",
-    a: "Your first visit is a relaxed, in-depth conversation with one of our physicians. We'll discuss your health history, current concerns, lifestyle, and goals. Based on this, we'll recommend the most appropriate assessment and program for you. There's no pressure — it's an opportunity to explore whether Vitalis is the right fit.",
+    a: "Your first visit is a relaxed, in-depth conversation with one of our physicians. We'll discuss your health history, current concerns, lifestyle, and goals. Based on this, we'll recommend the most appropriate assessment and program for you. There's no pressure — it's an opportunity to explore whether Jiva is the right fit.",
   },
   {
     q: "Do you accept insurance?",
@@ -53,13 +53,21 @@ const FAQ = () => {
     <Layout>
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-warm">
         <div className="container mx-auto px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
-            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">FAQ</p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">
+              FAQ
+            </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] text-foreground">
               Questions & Answers
             </h1>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Everything you need to know about our approach, programs, and how to get started.
+              Everything you need to know about our approach, programs, and how
+              to get started.
             </p>
           </motion.div>
         </div>

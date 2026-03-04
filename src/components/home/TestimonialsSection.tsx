@@ -7,7 +7,7 @@ const testimonials = [
   {
     name: "Natasha K.",
     role: "Executive, 42",
-    text: "Vitalis transformed my approach to health. After years of feeling fatigued, my personalized protocol — based on actual biomarker data — gave me more clarity and energy than I've had in a decade.",
+    text: "Jiva transformed my approach to health. After years of feeling fatigued, my personalized protocol — based on actual biomarker data — gave me more clarity and energy than I've had in a decade.",
     stars: 5,
   },
   {
@@ -30,7 +30,7 @@ const TestimonialsSection = () => {
       <SectionHeader
         subtitle="Testimonials"
         title="Trusted by those who value their health"
-        description="Hear from clients who have experienced the Vitalis difference."
+        description="Hear from clients who have experienced the Jiva difference."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -52,7 +52,9 @@ const TestimonialsSection = () => {
               "{t.text}"
             </p>
             <div>
-              <p className="text-sm font-semibold text-foreground font-sans">{t.name}</p>
+              <p className="text-sm font-semibold text-foreground font-sans">
+                {t.name}
+              </p>
               <p className="text-xs text-muted-foreground">{t.role}</p>
             </div>
           </motion.div>

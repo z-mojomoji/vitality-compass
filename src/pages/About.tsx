@@ -6,10 +6,26 @@ import { motion } from "framer-motion";
 import { Heart, Leaf, Target, Eye } from "lucide-react";
 
 const values = [
-  { icon: Heart, title: "Compassionate Care", text: "We treat every client as a whole person — not a chart. Your concerns, goals, and preferences shape everything we do." },
-  { icon: Target, title: "Precision Medicine", text: "Every intervention is guided by data. We measure, analyze, and calibrate to ensure meaningful, lasting outcomes." },
-  { icon: Leaf, title: "Sustainable Wellness", text: "We design protocols that fit your life. Sustainable health isn't about extremes — it's about consistency and balance." },
-  { icon: Eye, title: "Transparency", text: "We explain every recommendation, share every result, and empower you to make informed decisions about your own biology." },
+  {
+    icon: Heart,
+    title: "Compassionate Care",
+    text: "We treat every client as a whole person — not a chart. Your concerns, goals, and preferences shape everything we do.",
+  },
+  {
+    icon: Target,
+    title: "Precision Medicine",
+    text: "Every intervention is guided by data. We measure, analyze, and calibrate to ensure meaningful, lasting outcomes.",
+  },
+  {
+    icon: Leaf,
+    title: "Sustainable Wellness",
+    text: "We design protocols that fit your life. Sustainable health isn't about extremes — it's about consistency and balance.",
+  },
+  {
+    icon: Eye,
+    title: "Transparency",
+    text: "We explain every recommendation, share every result, and empower you to make informed decisions about your own biology.",
+  },
 ];
 
 const About = () => {
@@ -24,12 +40,18 @@ const About = () => {
             transition={{ duration: 0.7 }}
             className="max-w-3xl"
           >
-            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">About Vitalis</p>
+            <p className="text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage mb-4">
+              About Jiva
+            </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] text-foreground">
-              Redefining what it means to <span className="italic">age well</span>
+              Redefining what it means to{" "}
+              <span className="italic">age well</span>
             </h1>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Vitalis was founded on a single conviction: that healthcare should prevent illness, not just treat it. We are a boutique longevity clinic dedicated to helping discerning individuals optimize their healthspan through science, precision, and genuine care.
+              Jiva was founded on a single conviction: that healthcare should
+              prevent illness, not just treat it. We are a boutique longevity
+              clinic dedicated to helping discerning individuals optimize their
+              healthspan through science, precision, and genuine care.
             </p>
           </motion.div>
         </div>
@@ -61,8 +83,12 @@ const About = () => {
                 <v.icon size={22} className="text-primary" />
               </div>
               <div>
-                <h3 className="text-lg font-serif text-foreground mb-2">{v.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{v.text}</p>
+                <h3 className="text-lg font-serif text-foreground mb-2">
+                  {v.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {v.text}
+                </p>
               </div>
             </motion.div>
           ))}
@@ -78,9 +104,21 @@ const About = () => {
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { name: "Dr. Ananya Patel", role: "Medical Director, Longevity Medicine", bio: "Board-certified in internal medicine and preventive care with 15+ years of clinical experience in metabolic and hormonal health." },
-            { name: "Dr. James Hartwell", role: "Lead Physician, Regenerative Health", bio: "Specialist in regenerative medicine and IV therapy protocols, trained at Johns Hopkins and Stanford School of Medicine." },
-            { name: "Sienna Nakamura", role: "Head of Nutrition & Lifestyle", bio: "Certified integrative nutritionist with expertise in metabolic optimization, gut health, and evidence-based supplementation." },
+            {
+              name: "Dr. Ananya Patel",
+              role: "Medical Director, Longevity Medicine",
+              bio: "Board-certified in internal medicine and preventive care with 15+ years of clinical experience in metabolic and hormonal health.",
+            },
+            {
+              name: "Dr. James Hartwell",
+              role: "Lead Physician, Regenerative Health",
+              bio: "Specialist in regenerative medicine and IV therapy protocols, trained at Johns Hopkins and Stanford School of Medicine.",
+            },
+            {
+              name: "Sienna Nakamura",
+              role: "Head of Nutrition & Lifestyle",
+              bio: "Certified integrative nutritionist with expertise in metabolic optimization, gut health, and evidence-based supplementation.",
+            },
           ].map((doc, i) => (
             <motion.div
               key={doc.name}
@@ -91,11 +129,16 @@ const About = () => {
               className="text-center"
             >
               <div className="w-32 h-32 rounded-full bg-sage-light mx-auto mb-6 flex items-center justify-center">
-                <span className="text-3xl font-serif text-primary">{doc.name.charAt(0)}{doc.name.split(" ")[1]?.charAt(0)}</span>
+                <span className="text-3xl font-serif text-primary">
+                  {doc.name.charAt(0)}
+                  {doc.name.split(" ")[1]?.charAt(0)}
+                </span>
               </div>
               <h3 className="text-lg font-serif text-foreground">{doc.name}</h3>
               <p className="text-sm text-sage font-medium mt-1">{doc.role}</p>
-              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{doc.bio}</p>
+              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                {doc.bio}
+              </p>
             </motion.div>
           ))}
         </div>
