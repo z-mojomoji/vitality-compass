@@ -13,6 +13,7 @@ import BookConsultation from "./pages/BookConsultation";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
+import "../styles/App.css";
 
 const queryClient = new QueryClient();
 
