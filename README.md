@@ -1,73 +1,100 @@
-# Welcome to your Lovable project
+# Vitality Compass
 
-## Project info
+Marketing site for a longevity & wellness clinic: programs, blog, testimonials, FAQ, and consultation booking — with client-editable content via Sanity CMS.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Repo layout
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+vitality-compass/
+  web/       # The website — Vite + React 18 + TypeScript (strict) + Tailwind + shadcn/ui
+  studio/    # Sanity Studio — the content editing UI (React 19, deployable to *.sanity.studio)
+  .github/   # CI: typecheck + lint + test + build on every push/PR
 ```
 
-**Edit a file directly in GitHub**
+pnpm workspaces; Node 20+. Originally scaffolded with Lovable.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Quick start
 
-**Use GitHub Codespaces**
+```sh
+pnpm install
+pnpm dev            # site at http://localhost:8080
+pnpm dev:studio     # CMS editor at http://localhost:3333 (needs one-time setup below)
+pnpm run ci         # typecheck + lint + test + build — same as CI, run before pushing
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Architecture
 
-## What technologies are used for this project?
+```
+                      ┌────────────────────────────────────┐
+   client edits in    │  Sanity Content Lake (hosted, free) │
+   Sanity Studio ────▶│  programs / posts / testimonials /  │
+   (studio/)          │  faqItems                           │
+                      └────────────────┬───────────────────┘
+                                       │ read-only CDN API
+                                       ▼
+   web/src/lib/sanity.ts        client (null if env unset)
+   web/src/hooks/useContent.ts  TanStack Query hooks + fallback
+   web/src/content/fallback.ts  built-in content, keeps site alive without CMS
+   web/src/pages + components   presentation only — no fetch calls in components
+```
 
-This project is built with:
+**Content flow rules:**
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- Components never call the CMS directly — they consume `usePrograms` / `useProgram` / `useBlogPosts` / `useTestimonials` / `useFaqs` from `web/src/hooks/useContent.ts`.
+- Domain shapes live in `web/src/content/fallback.ts`; CMS documents are mapped to those shapes inside the hooks. Swapping CMS = touching `lib/sanity.ts` + hook query functions only.
+- If `VITE_SANITY_PROJECT_ID` is unset, or Sanity is unreachable, or a collection is empty, hooks serve the fallback content. The site never renders blank sections.
 
-## How can I deploy this project?
+## Content Management (Sanity CMS)
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Site content — **Programs, Blog posts, Testimonials, and FAQs** — is edited in [Sanity](https://www.sanity.io/) (free tier) via the studio in `studio/`.
 
-## Can I connect a custom domain to my Lovable project?
+### One-time setup
 
-Yes, you can!
+```sh
+# 1. Install workspace deps
+pnpm install
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+# 2. Create a free Sanity project: go to https://www.sanity.io/manage,
+#    sign up / sign in, "Create project" (name it e.g. "Vitality Compass"),
+#    add a dataset named "production" (public), and copy the Project ID.
+#    Then authenticate the CLI:
+cd studio
+pnpm exec sanity login
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+# 3. Configure env files
+#    studio/.env       -> copy from studio/.env.example, set SANITY_STUDIO_PROJECT_ID
+#    web/.env.local    -> copy from web/.env.example, set VITE_SANITY_PROJECT_ID
+
+# 4. Import the current site content into the CMS (one command, no retyping)
+pnpm run import:content
+
+# 5. Allow the site to read from the API: add CORS origins in
+#    https://sanity.io/manage -> your project -> API -> CORS origins:
+#    http://localhost:8080 and your production site URL (no credentials needed)
+```
+
+### Client handoff
+
+Give your client a hosted editor (no local setup for them):
+
+```sh
+pnpm --filter studio deploy   # -> https://<your-name>.sanity.studio
+```
+
+Then invite them as a project member at sanity.io/manage. Published edits appear on the site within ~5 minutes (query cache), or on refresh after that.
+
+## Conventions
+
+- **TypeScript strict** is on — keep it that way; don't add `any` or loosen tsconfig.
+- **pnpm only** — do not commit `package-lock.json` / `bun.lock*`.
+- **Secrets** live in `.env` files (gitignored); templates in `.env.example`.
+- **UI primitives** in `web/src/components/ui` are shadcn-generated — prefer regenerating over hand-editing.
+- Run `pnpm run ci` before pushing; CI enforces the same gate.
+
+## Testing
+
+```sh
+pnpm test                      # vitest (jsdom + Testing Library)
+```
+
+Content hooks are covered in `web/src/hooks/useContent.test.tsx` (fallback behavior). Add tests alongside the code they cover (`*.test.ts(x)` in `src/`).
