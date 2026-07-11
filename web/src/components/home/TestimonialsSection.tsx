@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import Autoplay from "embla-carousel-autoplay";
 import Section from "@/components/layout/Section";
@@ -14,6 +15,9 @@ import { useTestimonials } from "@/hooks/useContent";
 
 const TestimonialsSection = () => {
   const { data: testimonials = [] } = useTestimonials();
+  const autoplay = useRef(
+    Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }),
+  );
   return (
     <Section>
       <SectionHeader
@@ -30,14 +34,14 @@ const TestimonialsSection = () => {
       >
         <Carousel
           opts={{ loop: true, align: "start" }}
-          plugins={[
-            Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }),
-          ]}
+          plugins={[autoplay.current]}
+          onMouseEnter={() => autoplay.current.stop()}
+          onMouseLeave={() => autoplay.current.play()}
           className="px-0 md:px-12"
         >
           <CarouselContent>
             {testimonials.map((t) => (
-              <CarouselItem key={t.name} className="md:basis-1/2">
+              <CarouselItem key={t.name} className="md:basis-1/2 lg:basis-1/3">
                 <div className="bg-card rounded-2xl p-8 border border-border h-full">
                   <div className="flex gap-1 mb-5">
                     {Array.from({ length: t.stars }).map((_, j) => (
