@@ -18,6 +18,9 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  // White-on-transparent only works over the homepage's dark hero image;
+  // sub pages open on a light (bg-warm) section, so they get dark text immediately.
+  const overDarkHero = location.pathname === "/" && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -43,7 +46,7 @@ const Header = () => {
           to="/"
           className={cn(
             "font-serif text-2xl font-semibold tracking-tight transition-colors",
-            scrolled ? "text-gray-700" : "text-white drop-shadow"
+            overDarkHero ? "text-white drop-shadow" : "text-gray-700"
           )}
         >
           Jiva Longivity
@@ -57,7 +60,7 @@ const Header = () => {
               to={link.href}
               className={cn(
                 "text-sm font-medium tracking-wide transition-colors hover:text-primary",
-                scrolled ? "text-gray-700" : "text-white drop-shadow",
+                overDarkHero ? "text-white drop-shadow" : "text-gray-700",
                 location.pathname === link.href ? "text-primary" : ""
               )}
             >
@@ -75,7 +78,10 @@ const Header = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-foreground p-2"
+          className={cn(
+            "lg:hidden p-2 transition-colors",
+            overDarkHero && !mobileOpen ? "text-white drop-shadow" : "text-foreground"
+          )}
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
