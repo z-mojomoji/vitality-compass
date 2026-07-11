@@ -2,29 +2,10 @@ import { motion } from "framer-motion";
 import Section from "@/components/layout/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Star } from "lucide-react";
-
-const testimonials = [
-  {
-    name: "Natasha K.",
-    role: "Executive, 42",
-    text: "Jiva transformed my approach to health. After years of feeling fatigued, my personalized protocol — based on actual biomarker data — gave me more clarity and energy than I've had in a decade.",
-    stars: 5,
-  },
-  {
-    name: "Dr. Marcus W.",
-    role: "Entrepreneur, 55",
-    text: "As someone who values evidence, I was impressed by the depth of the assessment. The team takes the time to explain everything. It feels like true partnership in my health journey.",
-    stars: 5,
-  },
-  {
-    name: "Sophia L.",
-    role: "Artist, 38",
-    text: "The experience is unlike any clinic I've been to. From the calm environment to the attentive follow-ups, everything feels intentional. I genuinely look forward to my check-ins.",
-    stars: 5,
-  },
-];
+import { useTestimonials } from "@/hooks/useContent";
 
 const TestimonialsSection = () => {
+  const { data: testimonials = [] } = useTestimonials();
   return (
     <Section>
       <SectionHeader

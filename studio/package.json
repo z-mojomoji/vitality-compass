@@ -1,0 +1,23 @@
+{
+  "name": "studio",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "typecheck": "tsc --noEmit",
+    "deploy": "sanity deploy",
+    "import:content": "sanity dataset import seed/content.ndjson production --missing"
+  },
+  "dependencies": {
+    "@sanity/vision": "^4.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sanity": "^4.1.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "typescript": "^5.8.3"
+  }
+}

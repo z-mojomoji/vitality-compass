@@ -4,48 +4,11 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import CTASection from "@/components/home/CTASection";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Activity, TrendingUp, Droplets, Heart, Sparkles, Brain } from "lucide-react";
-
-const programs = [
-  {
-    icon: Activity,
-    title: "Longevity Assessment",
-    slug: "longevity-assessment",
-    short: "Your biological blueprint. Comprehensive biomarker testing and analysis to understand your true health age and optimize your trajectory.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Metabolic & Hormone Balance",
-    slug: "metabolic-hormone",
-    short: "Precision-calibrated hormonal and metabolic optimization for sustained energy, body composition, and long-term vitality.",
-  },
-  {
-    icon: Droplets,
-    title: "IV Therapy & Precision Supplementation",
-    slug: "iv-therapy",
-    short: "Targeted micronutrient infusions and evidence-based supplementation designed around your individual biochemistry.",
-  },
-  {
-    icon: Heart,
-    title: "Recovery & Resilience",
-    slug: "recovery",
-    short: "Advanced recovery protocols combining regenerative techniques to enhance physical resilience and reduce biological stress.",
-  },
-  {
-    icon: Sparkles,
-    title: "Skin Health & Regenerative Care",
-    slug: "skin-health",
-    short: "Science-backed regenerative therapies that work at the cellular level to restore skin vitality and slow visible aging.",
-  },
-  {
-    icon: Brain,
-    title: "Weight & Performance Optimization",
-    slug: "weight-performance",
-    short: "Data-driven body composition and cognitive performance programs for peak physical and mental function.",
-  },
-];
+import { usePrograms } from "@/hooks/useContent";
+import { iconFor } from "@/content/icons";
 
 const Programs = () => {
+  const { data: programs = [] } = usePrograms();
   return (
     <Layout>
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-warm">
@@ -64,7 +27,9 @@ const Programs = () => {
 
       <Section>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {programs.map((p, i) => (
+          {programs.map((p, i) => {
+            const Icon = iconFor(p.icon);
+            return (
             <motion.div
               key={p.slug}
               initial={{ opacity: 0, y: 30 }}
@@ -77,7 +42,7 @@ const Programs = () => {
                 className="group block h-full bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:shadow-lg"
               >
                 <div className="w-14 h-14 rounded-xl bg-sage-light flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <p.icon size={26} className="text-sage group-hover:text-primary-foreground transition-colors" />
+                  <Icon size={26} className="text-sage group-hover:text-primary-foreground transition-colors" />
                 </div>
                 <h3 className="text-xl font-serif text-foreground mb-3">{p.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.short}</p>
@@ -86,7 +51,8 @@ const Programs = () => {
                 </span>
               </Link>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </Section>
 

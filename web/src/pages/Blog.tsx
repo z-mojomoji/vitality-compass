@@ -4,59 +4,10 @@ import CTASection from "@/components/home/CTASection";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Clock, ArrowRight } from "lucide-react";
-
-const articles = [
-  {
-    title: "What Is Biological Age — And Why Does It Matter More Than Your Birthday?",
-    excerpt: "Your chronological age tells you how many years you've been alive. Your biological age tells you how well your body is aging. Here's why the distinction matters for longevity.",
-    category: "Longevity Science",
-    readTime: "6 min read",
-    date: "Feb 2025",
-    slug: "biological-age",
-  },
-  {
-    title: "The Five Pillars of Longevity: Sleep, Nutrition, Movement, Stress, and Connection",
-    excerpt: "Longevity isn't just about supplements or treatments — it's about the daily habits that compound over decades. We break down the five pillars that form the foundation of healthspan.",
-    category: "Lifestyle",
-    readTime: "8 min read",
-    date: "Jan 2025",
-    slug: "five-pillars",
-  },
-  {
-    title: "NAD+ Therapy: What the Science Says About Cellular Energy and Aging",
-    excerpt: "NAD+ has become one of the most discussed molecules in longevity medicine. We review the evidence, the mechanisms, and what to expect from NAD+ infusion therapy.",
-    category: "Treatments",
-    readTime: "7 min read",
-    date: "Jan 2025",
-    slug: "nad-therapy",
-  },
-  {
-    title: "Hormones and Aging: Understanding the Metabolic Shifts After 35",
-    excerpt: "Hormonal changes begin earlier than most people think. Learn how shifts in cortisol, thyroid, and sex hormones impact energy, body composition, and mood — and what you can do about it.",
-    category: "Hormonal Health",
-    readTime: "5 min read",
-    date: "Dec 2024",
-    slug: "hormones-aging",
-  },
-  {
-    title: "Why Preventive Health Is the Best Investment You'll Ever Make",
-    excerpt: "The cost of prevention is a fraction of the cost of treatment. Here's a data-driven case for shifting your healthcare mindset from reactive to proactive.",
-    category: "Preventive Care",
-    readTime: "4 min read",
-    date: "Dec 2024",
-    slug: "preventive-health",
-  },
-  {
-    title: "Gut Health and Longevity: The Connection You Can't Ignore",
-    excerpt: "Your gut microbiome influences everything from immunity to mood to metabolic health. Discover the latest research on how gut health impacts your longevity trajectory.",
-    category: "Nutrition",
-    readTime: "6 min read",
-    date: "Nov 2024",
-    slug: "gut-health",
-  },
-];
+import { useBlogPosts } from "@/hooks/useContent";
 
 const Blog = () => {
+  const { data: articles = [] } = useBlogPosts();
   return (
     <Layout>
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-warm">

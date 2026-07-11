@@ -1,0 +1,4 @@
+# Workspace packages. Add new services (e.g. "api-gateway") here when they exist.
+packages:
+  - "web"
+  - "studio"
