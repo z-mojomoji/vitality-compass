@@ -1,7 +1,15 @@
 import { motion } from "framer-motion";
+import Autoplay from "embla-carousel-autoplay";
 import Section from "@/components/layout/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Star } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { useTestimonials } from "@/hooks/useContent";
 
 const TestimonialsSection = () => {
@@ -14,33 +22,45 @@ const TestimonialsSection = () => {
         description="Hear from clients who have experienced the Jiva difference."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {testimonials.map((t, i) => (
-          <motion.div
-            key={t.name}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.15 }}
-            className="bg-card rounded-2xl p-8 border border-border"
-          >
-            <div className="flex gap-1 mb-5">
-              {Array.from({ length: t.stars }).map((_, j) => (
-                <Star key={j} size={16} className="fill-accent text-accent" />
-              ))}
-            </div>
-            <p className="text-sm text-foreground/80 leading-relaxed mb-6 italic">
-              "{t.text}"
-            </p>
-            <div>
-              <p className="text-sm font-semibold text-foreground font-sans">
-                {t.name}
-              </p>
-              <p className="text-xs text-muted-foreground">{t.role}</p>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <Carousel
+          opts={{ loop: true, align: "start" }}
+          plugins={[
+            Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }),
+          ]}
+          className="px-0 md:px-12"
+        >
+          <CarouselContent>
+            {testimonials.map((t) => (
+              <CarouselItem key={t.name} className="md:basis-1/2">
+                <div className="bg-card rounded-2xl p-8 border border-border h-full">
+                  <div className="flex gap-1 mb-5">
+                    {Array.from({ length: t.stars }).map((_, j) => (
+                      <Star key={j} size={16} className="fill-accent text-accent" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-foreground/80 leading-relaxed mb-6 italic">
+                    "{t.text}"
+                  </p>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground font-sans">
+                      {t.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{t.role}</p>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden md:inline-flex left-0" />
+          <CarouselNext className="hidden md:inline-flex right-0" />
+        </Carousel>
+      </motion.div>
     </Section>
   );
 };
