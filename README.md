@@ -83,6 +83,38 @@ pnpm --filter studio deploy   # -> https://<your-name>.sanity.studio
 
 Then invite them as a project member at sanity.io/manage. Published edits appear on the site within ~5 minutes (query cache), or on refresh after that.
 
+## Booking & contact backend
+
+Two Vercel serverless functions (zero npm dependencies) power the lead-capture forms:
+
+- `POST /api/book` — validates the Book Consultation submission, creates a 45-minute event on the clinic's Google Calendar (`Asia/Bangkok`), then emails the admin the full details via Resend. If the email fails after the event is created, the booking still succeeds.
+- `POST /api/contact` — validates the Contact form submission (with a hidden honeypot field for spam) and emails the admin via Resend.
+
+Handlers live in `web/api/`; the one-line re-exports in root `api/` exist so the functions deploy whether the Vercel project's Root Directory is the repo root or `web` (same reason there are two `vercel.json` files).
+
+### Environment variables
+
+Set these in Vercel → Project → Settings → Environment Variables (locally, in `web/.env.local` when using `vercel dev`):
+
+| Var | Purpose |
+|---|---|
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | service account's `client_email` |
+| `GOOGLE_PRIVATE_KEY` | service account's `private_key` (paste with literal `\n` or real newlines — both work) |
+| `GOOGLE_CALENDAR_ID` | clinic calendar ID (often the calendar's email address) |
+| `RESEND_API_KEY` | from https://resend.com/api-keys |
+| `ADMIN_EMAIL` | where booking/contact notifications go |
+| `FROM_EMAIL` | optional sender; defaults to `onboarding@resend.dev` until you verify a domain in Resend |
+
+### One-time setup
+
+1. Create a Google Cloud project at https://console.cloud.google.com and enable the **Google Calendar API**.
+2. Create a **service account** (IAM & Admin → Service Accounts), then create a JSON key for it. Copy `client_email` and `private_key` into the env vars above.
+3. In Google Calendar (the clinic's account), open the target calendar's settings → **Share with specific people** → add the service-account email with **"Make changes to events"**. Copy the Calendar ID from "Integrate calendar".
+4. Create a free https://resend.com account and an API key. Set `ADMIN_EMAIL`; optionally verify your domain and set `FROM_EMAIL`.
+5. Test locally with `npx vercel dev` (plain `pnpm dev` serves the SPA only — form submits will show the error toast).
+
+Known limitations: no availability checking (admin confirms manually, matching the site copy), and the customer does not receive a Google Calendar invite — service accounts can't invite attendees without Google Workspace domain-wide delegation.
+
 ## Conventions
 
 - **TypeScript strict** is on — keep it that way; don't add `any` or loosen tsconfig.
