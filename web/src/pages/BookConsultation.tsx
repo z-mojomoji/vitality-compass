@@ -65,32 +65,39 @@ const BookConsultation = () => {
       return;
     }
     setIsSubmitting(true);
-
-    // TODO: Integration point — connect to Google Calendar API and Gmail
-    // 1. Send confirmation email to client (formData.email)
-    // 2. Send notification email to clinic (hello@Jiva.clinic)
-    // 3. Create Google Calendar event for the consultation
-    // Mock submission delay
-    await new Promise((r) => setTimeout(r, 1500));
-
-    toast({
-      title: "Consultation booked!",
-      description:
-        "We'll confirm your appointment within 24 hours. Check your email for details.",
-    });
-
-    setIsSubmitting(false);
-    setFormData({
-      fullName: "",
-      email: "",
-      phone: "",
-      contactMethod: "",
-      date: "",
-      time: "",
-      healthGoal: "",
-      notes: "",
-    });
-    setConsent(false);
+    try {
+      const res = await fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, consent }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      toast({
+        title: "Consultation booked!",
+        description:
+          "We'll confirm your appointment within 24 hours. Check your email for details.",
+      });
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        contactMethod: "",
+        date: "",
+        time: "",
+        healthGoal: "",
+        notes: "",
+      });
+      setConsent(false);
+    } catch {
+      toast({
+        title: "Something went wrong",
+        description:
+          "Your booking could not be submitted. Please try again, or contact us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
