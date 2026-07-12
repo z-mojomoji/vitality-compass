@@ -38,6 +38,7 @@
   },
   "include": [
     "src",
-    "api"
+    "api",
+    "__tests__"
   ]
 }
