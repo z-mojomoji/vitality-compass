@@ -64,7 +64,8 @@ export const fallbackPrograms: Program[] = [
     ],
     whoIsItFor:
       "Anyone who wants a comprehensive understanding of their current health status and a science-backed plan to optimize their longevity trajectory. Ideal for proactive individuals aged 30–65.",
-    duration: "Initial assessment: 2–3 hours. Results consultation: 60 minutes.",
+    duration:
+      "Initial assessment: 2–3 hours. Results consultation: 60 minutes.",
   },
   {
     icon: "trending-up",
@@ -92,7 +93,8 @@ export const fallbackPrograms: Program[] = [
     ],
     whoIsItFor:
       "Individuals experiencing fatigue, weight resistance, mood changes, low libido, or those seeking to proactively optimize their hormonal health.",
-    duration: "Ongoing program with monthly check-ins. Initial assessment: 90 minutes.",
+    duration:
+      "Ongoing program with monthly check-ins. Initial assessment: 90 minutes.",
   },
   {
     icon: "droplets",
@@ -210,7 +212,8 @@ export const fallbackPrograms: Program[] = [
 
 export const fallbackPosts: BlogPost[] = [
   {
-    title: "What Is Biological Age — And Why Does It Matter More Than Your Birthday?",
+    title:
+      "What Is Biological Age — And Why Does It Matter More Than Your Birthday?",
     excerpt:
       "Your chronological age tells you how many years you've been alive. Your biological age tells you how well your body is aging. Here's why the distinction matters for longevity.",
     category: "Longevity Science",
@@ -219,7 +222,8 @@ export const fallbackPosts: BlogPost[] = [
     slug: "biological-age",
   },
   {
-    title: "The Five Pillars of Longevity: Sleep, Nutrition, Movement, Stress, and Connection",
+    title:
+      "The Five Pillars of Longevity: Sleep, Nutrition, Movement, Stress, and Connection",
     excerpt:
       "Longevity isn't just about supplements or treatments — it's about the daily habits that compound over decades. We break down the five pillars that form the foundation of healthspan.",
     category: "Lifestyle",
@@ -228,7 +232,8 @@ export const fallbackPosts: BlogPost[] = [
     slug: "five-pillars",
   },
   {
-    title: "NAD+ Therapy: What the Science Says About Cellular Energy and Aging",
+    title:
+      "NAD+ Therapy: What the Science Says About Cellular Energy and Aging",
     excerpt:
       "NAD+ has become one of the most discussed molecules in longevity medicine. We review the evidence, the mechanisms, and what to expect from NAD+ infusion therapy.",
     category: "Treatments",
@@ -282,6 +287,48 @@ export const fallbackTestimonials: Testimonial[] = [
     name: "Sophia L.",
     role: "Artist, 38",
     text: "The experience is unlike any clinic I've been to. From the calm environment to the attentive follow-ups, everything feels intentional. I genuinely look forward to my check-ins.",
+    stars: 5,
+  },
+  {
+    name: "Daniel C.",
+    role: "Software Engineer, 34",
+    text: "The insights from my health assessment were eye-opening. Instead of generic advice, I received a plan tailored specifically to my lifestyle and goals.",
+    stars: 5,
+  },
+  {
+    name: "Emily R.",
+    role: "Marketing Director, 46",
+    text: "I appreciate how every recommendation was backed by data and explained in a way that was easy to understand. I feel more confident about my long-term health decisions.",
+    stars: 5,
+  },
+  {
+    name: "James T.",
+    role: "Business Owner, 51",
+    text: "Within a few months of following my personalized program, I noticed significant improvements in my energy, sleep, and overall wellbeing. The support has been exceptional.",
+    stars: 5,
+  },
+  {
+    name: "Olivia P.",
+    role: "Architect, 40",
+    text: "The team genuinely listens. Every consultation feels collaborative, and the attention to detail makes me feel like my health is truly being prioritized.",
+    stars: 5,
+  },
+  {
+    name: "Michael S.",
+    role: "Consultant, 48",
+    text: "I've tried numerous wellness programs over the years, but this was the first that combined advanced diagnostics with practical, achievable recommendations.",
+    stars: 5,
+  },
+  {
+    name: "Grace H.",
+    role: "Teacher, 36",
+    text: "From the initial consultation to ongoing follow-ups, the experience has been seamless. I've learned so much about my body and how to better care for it.",
+    stars: 5,
+  },
+  {
+    name: "Richard B.",
+    role: "Retired Pilot, 63",
+    text: "The level of professionalism and care exceeded my expectations. It's reassuring to have a team focused not just on treating symptoms, but on optimizing overall health.",
     stars: 5,
   },
 ];
