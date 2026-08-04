@@ -9,7 +9,7 @@ const dataset = process.env.SANITY_STUDIO_DATASET || "production";
 
 export default defineConfig({
   name: "default",
-  title: "Vitality Compass CMS",
+  title: "Jiva Wellness CMS",
   projectId,
   dataset,
   plugins: [structureTool(), visionTool()],
