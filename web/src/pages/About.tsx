@@ -7,17 +7,6 @@ import { Heart, Leaf, Target, Eye } from "lucide-react";
 import reception from "@/assets/images/reception.webp";
 import clinicExterior from "@/assets/images/clinic-exterior.webp";
 
-const spacePhotos = [
-  {
-    src: reception,
-    alt: "Reception and waiting area with wooden shelving and soft seating",
-  },
-  {
-    src: clinicExterior,
-    alt: "Jiva Wellness exterior with a wooden slatted facade, staircase and hanging plants",
-  },
-];
-
 const values = [
   {
     icon: Heart,
@@ -72,29 +61,33 @@ const About = () => {
 
       {/* Philosophy */}
       <Section>
-        <SectionHeader
-          subtitle="Our Philosophy"
-          title="Health is not the absence of disease — it's the presence of vitality"
-          description="We believe that true wellness is proactive, personalized, and rooted in understanding your unique biology. Our approach bridges the gap between cutting-edge longevity science and the human touch of attentive, unhurried care."
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {spacePhotos.map((photo, i) => (
-            <motion.div
-              key={photo.src}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="rounded-2xl overflow-hidden aspect-[4/3]"
-            >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+            <img
+              src={reception}
+              alt="Reception and waiting area with wooden shelving and soft seating"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-6">
+            <div className="[&>div]:mb-0">
+              <SectionHeader
+                align="left"
+                subtitle="Our Philosophy"
+                title="Health is not the absence of disease — it's the presence of vitality"
+                description="We believe that true wellness is proactive, personalized, and rooted in understanding your unique biology. Our approach bridges the gap between cutting-edge longevity science and the human touch of attentive, unhurried care."
+              />
+            </div>
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">
               <img
-                src={photo.src}
-                alt={photo.alt}
+                src={clinicExterior}
+                alt="Jiva Wellness exterior with a wooden slatted facade, staircase and hanging plants"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
-            </motion.div>
-          ))}
+            </div>
+          </div>
         </div>
       </Section>
 
