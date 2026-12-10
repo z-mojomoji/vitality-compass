@@ -1,0 +1,111 @@
+---
+description: React component patterns and required UI features for the web/ frontend app
+globs: web/src/**/*.tsx
+alwaysApply: false
+---
+
+# React Component Guidelines
+
+## Required UI Features
+
+### Program Listing Page
+
+Every program card **must** display:
+
+- Program icon (Lucide icon in a rounded container)
+- Program title
+- Short description
+- Link to the program detail page
+
+### Program Detail Page
+
+Every program detail page **must** display:
+
+- Overline subtitle (e.g. "Your Biological Blueprint") styled with `text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage`
+- Program title (`font-serif`, large)
+- Full description (not a truncated version)
+- Key Benefits — rendered as a checklist with `Check` icon
+- What's Included — rendered as a checklist with `Check` icon
+- Who Is This For? — eligibility / target audience block
+- Duration — program length / session breakdown
+- CTA button linking to `/book`
+
+### Booking / Consultation Form
+
+The booking form **must** include:
+
+- Personal info section: full name, email, phone, preferred contact method
+- Scheduling section: preferred date (`<input type="date">`) + time slot (`<Select>`)
+- Health goals section: primary goal (`<Select>` with defined options) + optional notes (`<Textarea>`)
+- Privacy consent checkbox with explicit consent text — submission must be blocked if unchecked
+- Loading state on the submit button while submitting
+- Success/error feedback via toast (`useToast`)
+
+---
+
+## UX Standards
+
+- Show **loading states** while data is fetched — prefer skeleton screens over spinners
+- Show **error states** with a clear message and a retry action when async operations fail
+- All images must have meaningful `alt` text
+- Use `framer-motion` for entrance animations:
+  - Page hero sections: `initial={{ opacity: 0, y: 30 }}` with `animate`
+  - Lists/cards: `initial={{ opacity: 0, y: 30 }}` with `whileInView`, `viewport={{ once: true }}`, staggered `delay`
+- Avoid layout shifts on load
+- All form fields must have an associated `<Label>` with matching `htmlFor` / `id`
+
+---
+
+## Design System
+
+Follow these conventions consistently — never hardcode colors or use ad-hoc values.
+
+### Typography
+
+| Use case | Class |
+| --- | --- |
+| Page / section titles | `font-serif` (Playfair Display) |
+| Body, labels, UI text | `font-sans` (DM Sans) |
+| Overline / section eyebrow | `text-sm font-sans font-semibold uppercase tracking-[0.2em] text-sage` |
+
+### Colors
+
+Use only CSS variable–based tokens. Never hardcode hex/rgb values.
+
+| Token | Purpose |
+| --- | --- |
+| `bg-warm` | Alternate section backgrounds, hero tints |
+| `bg-background` / `bg-card` | Default surface and card backgrounds |
+| `text-foreground` | Primary text |
+| `text-muted-foreground` | Secondary / body text |
+| `text-sage` / `text-primary` | Accent text, icons |
+| `border-border` | Card and input borders |
+
+### Components
+
+| Element | Class pattern |
+| --- | --- |
+| Cards | `rounded-2xl p-8 border border-border bg-card` |
+| Icon containers | `rounded-xl bg-sage-light` → hover: `bg-primary text-primary-foreground` |
+| Primary CTA buttons | `rounded-full px-8` (size `lg`) |
+| Inputs | `rounded-xl h-12 bg-card` |
+| Sections alternating BG | Odd: `bg-background`, Even: `bg-warm` |
+
+### Responsive Layout
+
+- Mobile-first; default single-column
+- Two-column grids at `md:grid-cols-2`
+- Three-column grids at `lg:grid-cols-3`
+- Content max-width cap via `container mx-auto px-6 lg:px-8`
+
+---
+
+## Component Patterns
+
+- Use **functional components with hooks only** — no class components
+- Extract reusable pieces into `web/src/components/` (e.g. `ProgramCard`, `SectionHeader`, `NavLink`)
+- Shared layout wrappers live in `web/src/components/layout/` (`Layout`, `Header`, `Footer`, `Section`)
+- Home-page-specific sections live in `web/src/components/home/`
+- Keep page-level concerns and data fetching in `web/src/pages/` or dedicated hooks in `web/src/hooks/`
+- No `any` — use proper types from `web/src/types/`
+- Form state managed with `useState`; for complex forms add `react-hook-form` + `zod` (not installed by default)
