@@ -4,6 +4,19 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import CTASection from "@/components/home/CTASection";
 import { motion } from "framer-motion";
 import { Heart, Leaf, Target, Eye } from "lucide-react";
+import reception from "@/assets/images/reception.webp";
+import clinicExterior from "@/assets/images/clinic-exterior.webp";
+
+const spacePhotos = [
+  {
+    src: reception,
+    alt: "Reception and waiting area with wooden shelving and soft seating",
+  },
+  {
+    src: clinicExterior,
+    alt: "Jiva Wellness exterior with a wooden slatted facade, staircase and hanging plants",
+  },
+];
 
 const values = [
   {
@@ -64,6 +77,25 @@ const About = () => {
           title="Health is not the absence of disease — it's the presence of vitality"
           description="We believe that true wellness is proactive, personalized, and rooted in understanding your unique biology. Our approach bridges the gap between cutting-edge longevity science and the human touch of attentive, unhurried care."
         />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {spacePhotos.map((photo, i) => (
+            <motion.div
+              key={photo.src}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              className="rounded-2xl overflow-hidden aspect-[4/3]"
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          ))}
+        </div>
       </Section>
 
       {/* Values */}

@@ -1,0 +1,70 @@
+---
+description: Project directory structure and conventions for the Jiva Wellness pnpm monorepo (web/ + studio/)
+globs:
+alwaysApply: true
+---
+
+# Project Structure Guide
+
+This is a **pnpm monorepo** with two workspace packages. Keep each package's code strictly inside its own folder. See `CLAUDE.md` at the repo root for full project context.
+
+```
+vitality-compass/
+├── web/                 # Vite + React 18 + TypeScript website (Tailwind + shadcn/ui)
+├── studio/              # Sanity Studio (CMS editor for programs, posts, testimonials, FAQs)
+├── package.json         # root scripts: dev, dev:studio, ci, …
+└── pnpm-workspace.yaml
+```
+
+> **Hard rule:** website code belongs in `web/`, CMS schema/config in `studio/`. Never mix them.
+
+## `web/` — Website
+
+All paths below are relative to `web/`.
+
+```
+web/
+├── src/
+│   ├── pages/            # Route views (registered in App.tsx)
+│   ├── components/
+│   │   ├── home/         # Home-page sections
+│   │   ├── layout/       # Layout, Header, Footer, Section, ScrollToTop
+│   │   └── ui/           # shadcn primitives (only the ones in use) + SectionHeader
+│   ├── content/          # fallback.ts (built-in content + domain types), icons.ts
+│   ├── hooks/            # useContent.ts (CMS data hooks), use-toast
+│   ├── lib/sanity.ts     # Sanity client
+│   ├── utils/            # cn() and other helpers
+│   ├── types/            # shared TypeScript types
+│   ├── styles/           # index.css (design tokens), App.css
+│   └── assets/images/    # real clinic photos (WebP), imported by components
+└── public/               # fixed-URL files only: favicon.svg, robots.txt, og-image
+```
+
+### Placement rules
+
+| What                  | Where                                        |
+| --------------------- | -------------------------------------------- |
+| New page / route view | `src/pages/[PageName].tsx` + route in `App.tsx` |
+| Reusable component    | `src/components/[Name].tsx` (or a fitting subfolder) |
+| shadcn primitive      | `pnpm dlx shadcn@latest add <name>` → `src/components/ui/` |
+| Custom hook           | `src/hooks/use[Name].ts`                     |
+| CMS data              | add a hook in `src/hooks/useContent.ts`; never fetch in components |
+| Helper / utility      | `src/utils/`                                 |
+| TypeScript types      | `src/types/` (content domain types live in `src/content/fallback.ts`) |
+| Images in components  | `src/assets/images/` (WebP, descriptive kebab-case names) |
+| Favicon, robots, OG   | `public/`                                    |
+| Global CSS / tokens   | `src/styles/index.css`                       |
+| Build output          | `dist/` — generated, never edit              |
+
+Installed: React Router, TanStack Query, framer-motion, Tailwind, shadcn/ui, `@sanity/client`. Check `web/package.json` before assuming anything else is available — unused libraries were removed, so add what you need with `pnpm --filter web add <pkg>`.
+
+## `studio/` — Sanity Studio
+
+- Schemas in `studio/schemaTypes/` (program, post, testimonial, faqItem) — when a field changes, update the mapping in `web/src/hooks/useContent.ts` and the fallback types/content.
+- Seed content in `studio/seed/content.ndjson`.
+
+## Conventions (both packages)
+
+- **TypeScript strict**, `.ts` / `.tsx` only, no `any`
+- Hooks prefixed with `use`
+- **pnpm only**; run `pnpm run ci` before pushing
