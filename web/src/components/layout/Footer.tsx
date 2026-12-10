@@ -99,7 +99,7 @@ const Footer = () => {
               <div className="flex items-start gap-3 text-sm opacity-70">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  88 Sukhumvit Road, Khlong Toei, Bangkok 10110, Thailand
+                  Cross Creek Condominium, 8 Soi Ekkamai 10 Yaek 2, Phra Khanong Nuea, Watthana, Bangkok 10110
                 </span>
               </div>
             </div>
