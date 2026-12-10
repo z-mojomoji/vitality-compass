@@ -1,7 +1,7 @@
 import Section from "@/components/layout/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import wellnessImage from "@/assets/wellness-lifestyle.jpg";
-import labImage from "@/assets/lab-science.jpg";
+import relaxationLounge from "@/assets/images/relaxation-lounge.webp";
+import treatmentRoom from "@/assets/images/treatment-room.webp";
 
 const IntroSection = () => {
   return (
@@ -15,8 +15,8 @@ const IntroSection = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mt-4">
         <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
           <img
-            src={wellnessImage}
-            alt="Wellness lifestyle at Jiva longevity clinic"
+            src={relaxationLounge}
+            alt="Relaxation lounge with recliners beside floor-to-ceiling windows overlooking greenery"
             className="w-full h-full object-cover"
           />
         </div>
@@ -45,8 +45,8 @@ const IntroSection = () => {
           </div>
           <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">
             <img
-              src={labImage}
-              alt="Advanced biomarker laboratory at Jiva clinic"
+              src={treatmentRoom}
+              alt="Bright treatment room with a consultation desk and treatment beds"
               className="w-full h-full object-cover"
             />
           </div>
