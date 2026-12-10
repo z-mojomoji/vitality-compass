@@ -7,9 +7,9 @@ const IntroSection = () => {
   return (
     <Section>
       <SectionHeader
-        subtitle="Our Philosophy"
-        title="Where modern science meets personalized care"
-        description="At Jiva, we believe longevity isn't just about adding years — it's about optimizing every year you live. Our approach combines advanced biomarker analysis, precision medicine, and holistic wellness to create a care plan uniquely yours."
+        subtitle="The Jiva Experience"
+        title="Advanced longevity care, in a space designed to restore you"
+        description="Longevity isn't just about adding years — it's about how well you live each one. At Jiva, precise diagnostics and physician-led care happen in calm, light-filled rooms, so every visit feels restorative rather than clinical."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mt-4">
@@ -23,24 +23,24 @@ const IntroSection = () => {
         <div className="flex flex-col justify-center gap-6">
           <div className="space-y-4">
             <h3 className="text-xl font-serif text-foreground">
-              Science-Led, Human-Centered
+              A Calm Place to Begin
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              Every journey begins with understanding. Through comprehensive
-              biomarker testing and in-depth consultations, we map your unique
-              biology to create interventions that work with your body — not
-              against it.
+              Natural light, garden views and quiet lounges give you room to
+              slow down from the moment you arrive. We believe a rested body
+              and mind are the foundation of lasting vitality — so your care
+              starts with feeling at ease.
             </p>
           </div>
           <div className="space-y-4">
             <h3 className="text-xl font-serif text-foreground">
-              Beyond Reactive Medicine
+              Technology You Can Trust
             </h3>
             <p className="text-muted-foreground leading-relaxed">
-              We shift the paradigm from treating illness to preventing it. Our
-              preventive protocols are designed to detect and address health
-              risks decades before they manifest, giving you the power to shape
-              your future health.
+              Advanced biomarker testing and body-composition analysis reveal
+              what's happening beneath the surface. Our physicians explain every
+              result in private consultation rooms and turn the data into a
+              preventive plan you understand and own.
             </p>
           </div>
           <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">

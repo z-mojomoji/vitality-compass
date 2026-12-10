@@ -5,6 +5,11 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
+const CLINIC_LAT = 13.7273261;
+const CLINIC_LNG = 100.5874585;
+const MAP_EMBED_URL = `https://maps.google.com/maps?q=${CLINIC_LAT},${CLINIC_LNG}&z=17&output=embed`;
+const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${CLINIC_LAT},${CLINIC_LNG}`;
+
 const Contact = () => {
   return (
     <Layout>
@@ -75,10 +80,18 @@ const Contact = () => {
                       Address
                     </p>
                     <p className="text-muted-foreground text-sm">
-                      88 Sukhumvit Road, Khlong Toei
+                      Cross Creek Condominium, 8 Soi Ekkamai 10 Yaek 2
                       <br />
-                      Bangkok 10110, Thailand
+                      Phra Khanong Nuea, Watthana, Bangkok 10110
                     </p>
+                    <a
+                      href={MAP_LINK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-1 text-sm text-primary underline-offset-4 hover:underline"
+                    >
+                      Open in Google Maps
+                    </a>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -106,17 +119,15 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Map placeholder */}
-          <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px] flex items-center justify-center">
-            <div className="text-center p-8">
-              <MapPin size={48} className="text-border mx-auto mb-4" />
-              <p className="text-muted-foreground text-sm">
-                Interactive map will be displayed here
-              </p>
-              <p className="text-xs text-muted-foreground/60 mt-2">
-                Google Maps embed integration ready
-              </p>
-            </div>
+          {/* Map */}
+          <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
+            <iframe
+              src={MAP_EMBED_URL}
+              title="Map showing Jiva Wellness at Cross Creek Condominium, Bangkok"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full min-h-[400px] border-0"
+            />
           </div>
         </div>
       </Section>

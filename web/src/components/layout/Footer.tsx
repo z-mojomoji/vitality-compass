@@ -12,7 +12,7 @@ const Footer = () => {
               to="/"
               className="font-serif text-2xl font-semibold tracking-tight"
             >
-              Jiva Longvity
+              Jiva Wellness
             </Link>
             <p className="mt-4 text-sm leading-relaxed opacity-70">
               Personalized longevity care designed around your biology. A
@@ -99,7 +99,7 @@ const Footer = () => {
               <div className="flex items-start gap-3 text-sm opacity-70">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  88 Sukhumvit Road, Khlong Toei, Bangkok 10110, Thailand
+                  Cross Creek Condominium, 8 Soi Ekkamai 10 Yaek 2, Phra Khanong Nuea, Watthana, Bangkok 10110
                 </span>
               </div>
             </div>
@@ -108,7 +108,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50">
-            © 2025 Jiva Longevity Clinic. All rights reserved.
+            © {new Date().getFullYear()} Jiva Wellness. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs opacity-50">
             <Link
