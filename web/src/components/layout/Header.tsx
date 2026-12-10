@@ -49,7 +49,7 @@ const Header = () => {
             overDarkHero ? "text-white drop-shadow" : "text-gray-700"
           )}
         >
-          Jiva Longivity
+          Jiva Wellness
         </Link>
 
         {/* Desktop Nav */}

@@ -12,7 +12,7 @@ const Footer = () => {
               to="/"
               className="font-serif text-2xl font-semibold tracking-tight"
             >
-              Jiva Longvity
+              Jiva Wellness
             </Link>
             <p className="mt-4 text-sm leading-relaxed opacity-70">
               Personalized longevity care designed around your biology. A
@@ -108,7 +108,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50">
-            © 2025 Jiva Longevity Clinic. All rights reserved.
+            © {new Date().getFullYear()} Jiva Wellness. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs opacity-50">
             <Link
