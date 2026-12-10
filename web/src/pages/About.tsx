@@ -76,7 +76,7 @@ const About = () => {
                 align="left"
                 subtitle="Our Philosophy"
                 title="Health is not the absence of disease — it's the presence of vitality"
-                description="We believe that true wellness is proactive, personalized, and rooted in understanding your unique biology. Our approach bridges the gap between cutting-edge longevity science and the human touch of attentive, unhurried care."
+                description="True wellness is proactive, personalized and built on trust. From the moment you step through our doors, you'll find a calm, private space and a team that takes time to explain every step — pairing proven longevity science with attentive, unhurried care."
               />
             </div>
             <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">
