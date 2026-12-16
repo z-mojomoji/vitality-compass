@@ -52,7 +52,8 @@ const ProgramDetail = () => {
         </div>
       </section>
 
-      <Section className="bg-warm">
+      {/* Same background as the hero above, so only the hero's bottom padding separates them. */}
+      <Section className="bg-warm pt-0 lg:pt-0">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-background rounded-2xl p-8 border border-border">
             <h3 className="text-xl font-serif text-foreground mb-3">Who Is This For?</h3>
