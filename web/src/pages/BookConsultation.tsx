@@ -312,7 +312,7 @@ const BookConsultation = () => {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <div className="bg-card rounded-2xl p-8 border border-border">
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
               <CalendarCheck size={28} className="text-primary mb-4" />
               <h3 className="text-lg font-serif text-foreground mb-2">
                 What to Expect
@@ -323,7 +323,7 @@ const BookConsultation = () => {
                 guidelines.
               </p>
             </div>
-            <div className="bg-card rounded-2xl p-8 border border-border">
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
               <Clock size={28} className="text-primary mb-4" />
               <h3 className="text-lg font-serif text-foreground mb-2">
                 Consultation Duration
@@ -333,7 +333,7 @@ const BookConsultation = () => {
                 rush — your time with our physician is unhurried and thorough.
               </p>
             </div>
-            <div className="bg-card rounded-2xl p-8 border border-border">
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
               <Shield size={28} className="text-primary mb-4" />
               <h3 className="text-lg font-serif text-foreground mb-2">
                 Your Privacy

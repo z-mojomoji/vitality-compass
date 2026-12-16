@@ -102,7 +102,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex gap-5 bg-background rounded-2xl p-8 border border-border"
+              className="flex gap-5 bg-background rounded-2xl p-6 md:p-8 border border-border"
             >
               <div className="w-12 h-12 rounded-xl bg-sage-light flex items-center justify-center shrink-0">
                 <v.icon size={22} className="text-primary" />
