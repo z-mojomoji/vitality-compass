@@ -42,7 +42,7 @@ const TestimonialsSection = () => {
           <CarouselContent>
             {testimonials.map((t) => (
               <CarouselItem key={t.name} className="md:basis-1/2 lg:basis-1/3">
-                <div className="bg-card rounded-2xl p-8 border border-border h-full">
+                <div className="bg-card rounded-2xl p-6 md:p-8 border border-border h-full">
                   <div className="flex gap-1 mb-5">
                     {Array.from({ length: t.stars }).map((_, j) => (
                       <Star key={j} size={16} className="fill-accent text-accent" />
