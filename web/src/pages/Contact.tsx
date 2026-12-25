@@ -64,10 +64,10 @@ const Contact = () => {
                   <div>
                     <p className="font-medium text-foreground text-sm">Email</p>
                     <a
-                      href="mailto:hello@Jiva.clinic"
+                      href="mailto:houseofjivalongevity@gmail.com"
                       className="text-muted-foreground text-sm hover:text-primary transition-colors"
                     >
-                      hello@Jiva.clinic
+                      houseofjivalongevity@gmail.com
                     </a>
                   </div>
                 </div>
@@ -80,9 +80,9 @@ const Contact = () => {
                       Address
                     </p>
                     <p className="text-muted-foreground text-sm">
-                      Cross Creek Condominium, 8 Soi Ekkamai 10 Yaek 2
+                      14/4 Soi Charoen Mit (Ekkamai 10 Alley, Lane 2), Sukhumvit 63 Road
                       <br />
-                      Phra Khanong Nuea, Watthana, Bangkok 10110
+                      Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
                     </p>
                     <a
                       href={MAP_LINK_URL}
@@ -92,6 +92,9 @@ const Contact = () => {
                     >
                       Open in Google Maps
                     </a>
+                    <p className="mt-1 text-muted-foreground text-sm">
+                      Medical facility licence no. 101010303
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -123,7 +126,7 @@ const Contact = () => {
           <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
             <iframe
               src={MAP_EMBED_URL}
-              title="Map showing Jiva Wellness at Cross Creek Condominium, Bangkok"
+              title="Map showing House of Jiva on Soi Charoen Mit, Ekkamai, Bangkok"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full min-h-[400px] border-0"

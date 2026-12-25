@@ -1,5 +1,5 @@
 ---
-description: Project directory structure and conventions for the Jiva Wellness pnpm monorepo (web/ + studio/)
+description: Project directory structure and conventions for the House of Jiva pnpm monorepo (web/ + studio/)
 globs:
 alwaysApply: true
 ---

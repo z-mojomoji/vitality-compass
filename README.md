@@ -1,4 +1,4 @@
-# Jiva Wellness
+# House of Jiva
 
 Marketing site for a longevity & wellness clinic: programs, blog, testimonials, FAQ, and consultation booking — with client-editable content via Sanity CMS.
 
@@ -55,7 +55,7 @@ Site content — **Programs, Blog posts, Testimonials, and FAQs** — is edited 
 pnpm install
 
 # 2. Create a free Sanity project: go to https://www.sanity.io/manage,
-#    sign up / sign in, "Create project" (name it e.g. "Jiva Wellness"),
+#    sign up / sign in, "Create project" (name it e.g. "House of Jiva"),
 #    add a dataset named "production" (public), and copy the Project ID.
 #    Then authenticate the CLI:
 cd studio

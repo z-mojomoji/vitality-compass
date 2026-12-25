@@ -68,7 +68,7 @@ const BookConsultation = () => {
 
     // TODO: Integration point — connect to Google Calendar API and Gmail
     // 1. Send confirmation email to client (formData.email)
-    // 2. Send notification email to clinic (hello@Jiva.clinic)
+    // 2. Send notification email to clinic (houseofjivalongevity@gmail.com)
     // 3. Create Google Calendar event for the consultation
     // Mock submission delay
     await new Promise((r) => setTimeout(r, 1500));
@@ -292,7 +292,7 @@ const BookConsultation = () => {
                   htmlFor="consent"
                   className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
                 >
-                  I consent to Jiva Longevity Clinic collecting and processing
+                  I consent to House of Jiva Clinic collecting and processing
                   my personal and health information for the purpose of
                   scheduling and conducting a consultation. I have read and
                   agree to the Privacy Policy.
