@@ -123,7 +123,7 @@ const Contact = () => {
           <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
             <iframe
               src={MAP_EMBED_URL}
-              title="Map showing Jiva Wellness at Cross Creek Condominium, Bangkok"
+              title="Map showing House of Jiva at Cross Creek Condominium, Bangkok"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full min-h-[400px] border-0"

@@ -82,7 +82,7 @@ const About = () => {
             <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">
               <img
                 src={clinicExterior}
-                alt="Jiva Wellness exterior with a wooden slatted facade, staircase and hanging plants"
+                alt="House of Jiva exterior with a wooden slatted facade, staircase and hanging plants"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />

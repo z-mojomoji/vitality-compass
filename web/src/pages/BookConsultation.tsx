@@ -292,7 +292,7 @@ const BookConsultation = () => {
                   htmlFor="consent"
                   className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
                 >
-                  I consent to Jiva Longevity Clinic collecting and processing
+                  I consent to House of Jiva Clinic collecting and processing
                   my personal and health information for the purpose of
                   scheduling and conducting a consultation. I have read and
                   agree to the Privacy Policy.

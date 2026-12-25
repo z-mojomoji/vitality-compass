@@ -10,7 +10,7 @@ const HeroSection = () => {
       <div className="absolute inset-0">
         <img
           src={heroImage}
-          alt="Jiva Wellness guest lounge with a curved cream sofa and leather armchairs"
+          alt="House of Jiva guest lounge with a curved cream sofa and leather armchairs"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/70 via-foreground/40 to-transparent" />
