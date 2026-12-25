@@ -1,8 +1,13 @@
+import { useState } from "react";
 import Layout from "@/components/layout/Layout";
 import Section from "@/components/layout/Section";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 
 const CLINIC_LAT = 13.7273261;
@@ -11,6 +16,41 @@ const MAP_EMBED_URL = `https://maps.google.com/maps?q=${CLINIC_LAT},${CLINIC_LNG
 const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${CLINIC_LAT},${CLINIC_LNG}`;
 
 const Contact = () => {
+  const { toast } = useToast();
+  const [isSending, setIsSending] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "", company: "" });
+
+  const handleChange = (field: string, value: string) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      toast({
+        title: "Message sent!",
+        description:
+          "Thank you for reaching out. We'll get back to you within one business day.",
+      });
+      setForm({ name: "", email: "", message: "", company: "" });
+    } catch {
+      toast({
+        title: "Something went wrong",
+        description:
+          "Your message could not be sent. Please email us directly at houseofjivalongevity@gmail.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSending(false);
+    }
+  };
+
   return (
     <Layout>
       <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-warm">
@@ -122,15 +162,76 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Map */}
-          <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
-            <iframe
-              src={MAP_EMBED_URL}
-              title="Map showing House of Jiva on Soi Charoen Mit, Ekkamai, Bangkok"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full min-h-[400px] border-0"
-            />
+          <div className="space-y-8">
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
+              <h2 className="text-2xl font-serif text-foreground mb-6">
+                Send us a message
+              </h2>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="contact-name">Name *</Label>
+                  <Input
+                    id="contact-name"
+                    value={form.name}
+                    onChange={(e) => handleChange("name", e.target.value)}
+                    placeholder="Your name"
+                    required
+                    className="rounded-xl h-12 bg-background"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="contact-email">Email *</Label>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => handleChange("email", e.target.value)}
+                    placeholder="your@email.com"
+                    required
+                    className="rounded-xl h-12 bg-background"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="contact-message">Message *</Label>
+                  <Textarea
+                    id="contact-message"
+                    value={form.message}
+                    onChange={(e) => handleChange("message", e.target.value)}
+                    placeholder="How can we help?"
+                    required
+                    className="rounded-xl min-h-[120px] bg-background resize-none"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={form.company}
+                  onChange={(e) => handleChange("company", e.target.value)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="rounded-full px-8 w-full md:w-auto"
+                  disabled={isSending}
+                >
+                  {isSending ? "Sending..." : "Send Message"}
+                </Button>
+              </form>
+            </div>
+
+            {/* Map */}
+            <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
+              <iframe
+                src={MAP_EMBED_URL}
+                title="Map showing House of Jiva on Soi Charoen Mit, Ekkamai, Bangkok"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full min-h-[400px] border-0"
+              />
+            </div>
           </div>
         </div>
       </Section>
