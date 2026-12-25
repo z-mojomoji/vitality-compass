@@ -10,6 +10,11 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 
+const CLINIC_LAT = 13.7273261;
+const CLINIC_LNG = 100.5874585;
+const MAP_EMBED_URL = `https://maps.google.com/maps?q=${CLINIC_LAT},${CLINIC_LNG}&z=17&output=embed`;
+const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${CLINIC_LAT},${CLINIC_LNG}`;
+
 const Contact = () => {
   const { toast } = useToast();
   const [isSending, setIsSending] = useState(false);
@@ -38,7 +43,7 @@ const Contact = () => {
       toast({
         title: "Something went wrong",
         description:
-          "Your message could not be sent. Please email us directly at hello@Jiva.clinic.",
+          "Your message could not be sent. Please email us directly at houseofjivalongevity@gmail.com.",
         variant: "destructive",
       });
     } finally {
@@ -99,10 +104,10 @@ const Contact = () => {
                   <div>
                     <p className="font-medium text-foreground text-sm">Email</p>
                     <a
-                      href="mailto:hello@Jiva.clinic"
+                      href="mailto:houseofjivalongevity@gmail.com"
                       className="text-muted-foreground text-sm hover:text-primary transition-colors"
                     >
-                      hello@Jiva.clinic
+                      houseofjivalongevity@gmail.com
                     </a>
                   </div>
                 </div>
@@ -115,9 +120,20 @@ const Contact = () => {
                       Address
                     </p>
                     <p className="text-muted-foreground text-sm">
-                      88 Sukhumvit Road, Khlong Toei
+                      14/4 Soi Charoen Mit (Ekkamai 10 Alley, Lane 2), Sukhumvit 63 Road
                       <br />
-                      Bangkok 10110, Thailand
+                      Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
+                    </p>
+                    <a
+                      href={MAP_LINK_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-1 text-sm text-primary underline-offset-4 hover:underline"
+                    >
+                      Open in Google Maps
+                    </a>
+                    <p className="mt-1 text-muted-foreground text-sm">
+                      Medical facility licence no. 101010303
                     </p>
                   </div>
                 </div>
@@ -147,7 +163,7 @@ const Contact = () => {
           </div>
 
           <div className="space-y-8">
-            <div className="bg-card rounded-2xl p-8 border border-border">
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
               <h2 className="text-2xl font-serif text-foreground mb-6">
                 Send us a message
               </h2>
@@ -206,17 +222,15 @@ const Contact = () => {
               </form>
             </div>
 
-            {/* Map placeholder */}
-            <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[300px] flex items-center justify-center">
-              <div className="text-center p-8">
-                <MapPin size={48} className="text-border mx-auto mb-4" />
-                <p className="text-muted-foreground text-sm">
-                  Interactive map will be displayed here
-                </p>
-                <p className="text-xs text-muted-foreground/60 mt-2">
-                  Google Maps embed integration ready
-                </p>
-              </div>
+            {/* Map */}
+            <div className="rounded-2xl overflow-hidden border border-border bg-card min-h-[400px]">
+              <iframe
+                src={MAP_EMBED_URL}
+                title="Map showing House of Jiva on Soi Charoen Mit, Ekkamai, Bangkok"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full min-h-[400px] border-0"
+              />
             </div>
           </div>
         </div>

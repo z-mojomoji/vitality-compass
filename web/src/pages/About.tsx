@@ -4,6 +4,8 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import CTASection from "@/components/home/CTASection";
 import { motion } from "framer-motion";
 import { Heart, Leaf, Target, Eye } from "lucide-react";
+import reception from "@/assets/images/reception.webp";
+import clinicExterior from "@/assets/images/clinic-exterior.webp";
 
 const values = [
   {
@@ -59,11 +61,34 @@ const About = () => {
 
       {/* Philosophy */}
       <Section>
-        <SectionHeader
-          subtitle="Our Philosophy"
-          title="Health is not the absence of disease — it's the presence of vitality"
-          description="We believe that true wellness is proactive, personalized, and rooted in understanding your unique biology. Our approach bridges the gap between cutting-edge longevity science and the human touch of attentive, unhurried care."
-        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
+            <img
+              src={reception}
+              alt="Reception and waiting area with wooden shelving and soft seating"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center gap-6">
+            <div className="[&>div]:mb-0">
+              <SectionHeader
+                align="left"
+                subtitle="Our Philosophy"
+                title="Health is not the absence of disease — it's the presence of vitality"
+                description="True wellness is proactive, personalized and built on trust. From the moment you step through our doors, you'll find a calm, private space and a team that takes time to explain every step — pairing proven longevity science with attentive, unhurried care."
+              />
+            </div>
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/9] mt-2">
+              <img
+                src={clinicExterior}
+                alt="House of Jiva exterior with a wooden slatted facade, staircase and hanging plants"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
       </Section>
 
       {/* Values */}
@@ -77,7 +102,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="flex gap-5 bg-background rounded-2xl p-8 border border-border"
+              className="flex gap-5 bg-background rounded-2xl p-6 md:p-8 border border-border"
             >
               <div className="w-12 h-12 rounded-xl bg-sage-light flex items-center justify-center shrink-0">
                 <v.icon size={22} className="text-primary" />

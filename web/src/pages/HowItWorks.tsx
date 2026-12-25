@@ -77,7 +77,7 @@ const HowItWorks = () => {
                 <p className="text-muted-foreground leading-relaxed">{step.description}</p>
               </div>
               <div className="lg:col-span-6">
-                <div className="bg-card rounded-2xl p-8 border border-border">
+                <div className="bg-card rounded-2xl p-6 md:p-8 border border-border">
                   <ul className="space-y-3">
                     {step.details.map((d) => (
                       <li key={d} className="flex items-center gap-3 text-sm text-muted-foreground">

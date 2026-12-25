@@ -12,7 +12,7 @@ const Footer = () => {
               to="/"
               className="font-serif text-2xl font-semibold tracking-tight"
             >
-              Jiva Longvity
+              House of Jiva
             </Link>
             <p className="mt-4 text-sm leading-relaxed opacity-70">
               Personalized longevity care designed around your biology. A
@@ -91,15 +91,15 @@ const Footer = () => {
                 <Phone size={16} /> +66 123 456 789
               </a>
               <a
-                href="mailto:hello@Jiva.clinic"
+                href="mailto:houseofjivalongevity@gmail.com"
                 className="flex items-center gap-3 text-sm opacity-70 hover:opacity-100 transition-opacity"
               >
-                <Mail size={16} /> hello@Jiva.clinic
+                <Mail size={16} /> houseofjivalongevity@gmail.com
               </a>
               <div className="flex items-start gap-3 text-sm opacity-70">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  88 Sukhumvit Road, Khlong Toei, Bangkok 10110, Thailand
+                  14/4 Soi Charoen Mit (Ekkamai 10 Alley, Lane 2), Sukhumvit 63 Road, Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
                 </span>
               </div>
             </div>
@@ -108,7 +108,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50">
-            © 2025 Jiva Longevity Clinic. All rights reserved.
+            © {new Date().getFullYear()} House of Jiva. All rights reserved. Medical facility licence no. 101010303
           </p>
           <div className="flex gap-6 text-xs opacity-50">
             <Link

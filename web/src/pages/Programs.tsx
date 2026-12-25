@@ -39,7 +39,7 @@ const Programs = () => {
             >
               <Link
                 to={`/programs/${p.slug}`}
-                className="group block h-full bg-card rounded-2xl p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:shadow-lg"
+                className="group block h-full bg-card rounded-2xl p-6 md:p-8 border border-border hover:border-primary/30 transition-all duration-300 hover:shadow-lg"
               >
                 <div className="w-14 h-14 rounded-xl bg-sage-light flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <Icon size={26} className="text-sage group-hover:text-primary-foreground transition-colors" />
