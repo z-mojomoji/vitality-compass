@@ -91,15 +91,15 @@ const Footer = () => {
                 <Phone size={16} /> +66 123 456 789
               </a>
               <a
-                href="mailto:hello@Jiva.clinic"
+                href="mailto:houseofjivalongevity@gmail.com"
                 className="flex items-center gap-3 text-sm opacity-70 hover:opacity-100 transition-opacity"
               >
-                <Mail size={16} /> hello@Jiva.clinic
+                <Mail size={16} /> houseofjivalongevity@gmail.com
               </a>
               <div className="flex items-start gap-3 text-sm opacity-70">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  Cross Creek Condominium, 8 Soi Ekkamai 10 Yaek 2, Phra Khanong Nuea, Watthana, Bangkok 10110
+                  14/4 Soi Charoen Mit (Ekkamai 10 Alley, Lane 2), Sukhumvit 63 Road, Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
                 </span>
               </div>
             </div>
@@ -108,7 +108,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50">
-            © {new Date().getFullYear()} House of Jiva. All rights reserved.
+            © {new Date().getFullYear()} House of Jiva. All rights reserved. Medical facility licence no. 101010303
           </p>
           <div className="flex gap-6 text-xs opacity-50">
             <Link
