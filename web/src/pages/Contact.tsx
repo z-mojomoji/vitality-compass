@@ -84,6 +84,11 @@ const Contact = () => {
                       <br />
                       Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
                     </p>
+                    <p lang="th" className="mt-1 text-muted-foreground text-sm">
+                      14/4 ซอยเจริญมิตร(เอกมัย 10 แยก 2) ถนนสุขุมวิท 63
+                      <br />
+                      แขวงพระโขนงเหนือ เขตวัฒนา กรุงเทพมหานคร
+                    </p>
                     <a
                       href={MAP_LINK_URL}
                       target="_blank"
@@ -93,6 +98,8 @@ const Contact = () => {
                       Open in Google Maps
                     </a>
                     <p className="mt-1 text-muted-foreground text-sm">
+                      House of Jiva Clinic (<span lang="th">เฮ้าท์ ออฟ จีว่าคลินิก</span>)
+                      <br />
                       Medical facility licence no. 101010303
                     </p>
                   </div>
