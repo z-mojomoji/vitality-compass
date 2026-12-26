@@ -100,6 +100,9 @@ const Footer = () => {
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>
                   14/4 Soi Charoen Mit (Ekkamai 10 Alley, Lane 2), Sukhumvit 63 Road, Khwaeng Phra Khanong Nuea, Khet Watthana, Bangkok
+                  <span lang="th" className="block mt-2">
+                    14/4 ซอยเจริญมิตร(เอกมัย 10 แยก 2) ถนนสุขุมวิท 63 แขวงพระโขนงเหนือ เขตวัฒนา กรุงเทพมหานคร
+                  </span>
                 </span>
               </div>
             </div>
@@ -108,7 +111,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50">
-            © {new Date().getFullYear()} House of Jiva. All rights reserved. Medical facility licence no. 101010303
+            © {new Date().getFullYear()} House of Jiva Clinic (<span lang="th">เฮ้าท์ ออฟ จีว่าคลินิก</span>). All rights reserved. Medical facility licence no. 101010303
           </p>
           <div className="flex gap-6 text-xs opacity-50">
             <Link
